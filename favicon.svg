@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- sceau (hanko) indigo ; 印 = le sceau, la marque -->
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="#3b4f8a"/>
+  <text x="32" y="45" font-size="38" text-anchor="middle" fill="#fbf6ea" font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', serif">印</text>
+</svg>

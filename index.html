@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Garantie de confidentialité : la page ne peut joindre que ce serveur, et rien n'y est envoyé. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; font-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>Filigrane</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a href="#apercu" class="evitement">Aller à l'aperçu</a>
+
+  <header>
+    <h1>Filigrane</h1>
+    <p>Le document reste dans ce navigateur : il n'est ni envoyé ni enregistré sur le serveur.</p>
+  </header>
+
+  <main>
+    <form id="reglages" novalidate>
+      <!-- Zone de dépôt : le champ fichier natif reste le contrôle principal, le glisser-déposer est un plus. -->
+      <div class="champ" id="depot">
+        <label for="fichier">Document (obligatoire)</label>
+        <input type="file" id="fichier" accept="application/pdf,image/jpeg,image/png,image/webp,.pdf" aria-describedby="aide-fichier erreur-fichier">
+        <p class="aide" id="aide-fichier">PDF, JPG, PNG ou WebP. Tu peux aussi le glisser ici.</p>
+        <p class="erreur" id="erreur-fichier"></p>
+      </div>
+
+      <div class="champ">
+        <label for="texte">Texte du filigrane (obligatoire)</label>
+        <input type="text" id="texte" maxlength="120" autocomplete="off" aria-describedby="aide-texte erreur-texte">
+        <p class="aide" id="aide-texte">Destinataire, année et motif. Exemple : Agence Dupont - 2026 - Dossier de location</p>
+        <p class="erreur" id="erreur-texte"></p>
+      </div>
+
+      <div class="champ">
+        <div class="case">
+          <input type="checkbox" id="securiser" checked aria-describedby="aide-securiser">
+          <label for="securiser">Sécuriser</label>
+        </div>
+        <p class="aide" id="aide-securiser"></p>
+      </div>
+
+      <div class="champ">
+        <label for="poids">Poids du fichier</label>
+        <select id="poids" aria-describedby="aide-poids">
+          <option value="haute">Haute qualité (200 dpi)</option>
+          <option value="moyenne">Allégé (150 dpi)</option>
+          <option value="legere">Très allégé (110 dpi)</option>
+        </select>
+        <p class="aide" id="aide-poids"></p>
+      </div>
+
+      <fieldset>
+        <legend>Apparence</legend>
+        <div class="champ">
+          <label for="opacite">Opacité : <output id="v-opacite" for="opacite"></output></label>
+          <input type="range" id="opacite" min="10" max="80" step="5" value="35">
+        </div>
+        <div class="champ">
+          <label for="taille">Taille du texte : <output id="v-taille" for="taille"></output></label>
+          <input type="range" id="taille" min="50" max="250" step="10" value="100">
+        </div>
+        <div class="champ">
+          <label for="espacement">Espacement : <output id="v-espacement" for="espacement"></output></label>
+          <input type="range" id="espacement" min="50" max="250" step="10" value="100">
+        </div>
+      </fieldset>
+
+      <button type="submit" id="generer">Générer</button>
+      <p class="erreur" id="erreur-generation" role="alert"></p>
+      <div id="resultat" hidden>
+        <p id="bilan"></p>
+        <a id="telecharger">Télécharger le PDF</a>
+      </div>
+      <p class="sr-only" id="annonce" role="status"></p>
+    </form>
+
+    <section id="apercu" aria-labelledby="titre-apercu" tabindex="-1">
+      <div class="barre">
+        <h2 id="titre-apercu">Aperçu</h2>
+        <button type="button" class="secondaire" id="precedente" disabled>Page précédente</button>
+        <span id="position"></span>
+        <button type="button" class="secondaire" id="suivante" disabled>Page suivante</button>
+        <button type="button" class="secondaire" id="zoom" aria-pressed="false" disabled>Taille réelle</button>
+      </div>
+      <!-- Zone défilante en taille réelle : tabindex pour défiler au clavier. -->
+      <div id="cadre" tabindex="0" role="region" aria-label="Page affichée">
+        <p id="vide">Choisis un document pour voir l'aperçu.</p>
+        <img id="page" alt="" hidden>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

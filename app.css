@@ -1,0 +1,64 @@
+/* Palette : sombre par défaut, claire si le système la préfère. Contrastes AA. */
+:root {
+  color-scheme: dark;
+  --fond: #14171c; --surface: #1d2129; --surface-2: #262c36;
+  --texte: #eef1f5; --discret: #a7b0bd; --bord: #7a8594;
+  --accent: #4ea1ff; --sur-accent: #05203d; --erreur: #ff9c9c;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --fond: #f4f6f9; --surface: #ffffff; --surface-2: #eef1f5;
+    --texte: #10151c; --discret: #566173; --bord: #6b7684;
+    --accent: #0b5fc0; --sur-accent: #ffffff; --erreur: #b3261e;
+  }
+}
+* { box-sizing: border-box; }
+/* L'attribut hidden doit l'emporter sur les display posés plus bas. */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 1rem/1.5 system-ui, sans-serif; }
+header { padding: 1rem 1.25rem 0; }
+h1 { margin: 0; font-size: 1.5rem; }
+h2 { margin: 0 auto 0 0; font-size: 1.1rem; }
+header p, .aide { margin: .25rem 0 0; color: var(--discret); font-size: .9rem; }
+
+/* Réglages à gauche, aperçu à droite ; une seule colonne sur écran étroit ou fort zoom. */
+main { display: grid; grid-template-columns: 22rem minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem; align-items: start; }
+@media (max-width: 55rem) { main { grid-template-columns: minmax(0, 1fr); } }
+form, #apercu { background: var(--surface); border-radius: 10px; padding: 1rem; }
+
+.champ { margin-bottom: 1rem; }
+.champ > label, legend { display: block; font-weight: 600; }
+fieldset { border: 1px solid var(--bord); border-radius: 8px; margin: 0 0 1rem; padding: .75rem 1rem 0; min-width: 0; }
+input[type="text"], input[type="file"], select {
+  width: 100%; margin-top: .25rem; padding: .5rem; font: inherit;
+  color: var(--texte); background: var(--surface-2); border: 1px solid var(--bord); border-radius: 8px;
+}
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.case { display: flex; gap: .5rem; align-items: center; font-weight: 600; }
+.case input { width: 1.25rem; height: 1.25rem; accent-color: var(--accent); }
+#depot.survol { outline: 3px dashed var(--accent); outline-offset: 6px; }
+.erreur { margin: .25rem 0 0; color: var(--erreur); font-weight: 600; }
+.erreur:empty { display: none; }
+[aria-invalid="true"] { border: 2px solid var(--erreur) !important; }
+
+button, #telecharger {
+  display: inline-block; padding: .6rem 1rem; font: inherit; font-weight: 600; cursor: pointer;
+  color: var(--sur-accent); background: var(--accent); border: 1px solid var(--accent); border-radius: 8px;
+}
+#generer { width: 100%; }
+.secondaire { padding: .35rem .7rem; color: var(--texte); background: var(--surface-2); border-color: var(--bord); }
+.secondaire[aria-pressed="true"] { color: var(--sur-accent); background: var(--accent); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.barre { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .75rem; }
+#cadre { display: flex; min-height: 20rem; max-height: 85vh; overflow: auto; background: var(--surface-2); border-radius: 8px; padding: .75rem; }
+/* margin auto plutôt que justify-content : en taille réelle, le bord gauche reste atteignable. */
+#cadre > * { margin: auto; }
+#page { max-width: 100%; max-height: calc(85vh - 1.5rem); background: #fff; }
+#cadre.reel #page { max-width: none; max-height: none; }
+
+.evitement { position: absolute; left: -999px; background: var(--accent); color: var(--sur-accent); padding: .6rem 1rem; z-index: 1; }
+.evitement:focus { left: 0; top: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
