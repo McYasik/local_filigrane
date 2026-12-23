@@ -43,3 +43,7 @@ Puis ouvrir <http://localhost:8000/>.
 
 - [PDF.js](https://github.com/mozilla/pdf.js) 6.5.438, licence Apache 2.0 (`lib/pdfjs/`)
 - [pdf-lib](https://github.com/Hopding/pdf-lib) 1.17.1, licence MIT (`lib/pdf-lib/`)
+
+## Licence
+
+[MIT](LICENSE). Les bibliothèques embarquées gardent leur propre licence, fournie dans leur dossier.
